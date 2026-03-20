@@ -442,3 +442,123 @@ Contribution
 ------------
 
 Feel free to fork this repository and submit pull requests to improve the project.
+
+
+Getting Started (Development Setup Guide)
+========================================
+
+This section helps new users set up the project locally and verify that everything is working correctly.
+
+Prerequisites
+-------------
+
+Before starting, make sure you have:
+
+- Python 3.8 or higher installed
+- pip (Python package manager)
+- A working microphone (for testing audio input)
+
+You can check your Python version using::
+
+    python --version
+
+
+1. Clone the Repository
+-----------------------
+
+First, download the project to your local machine::
+
+    git clone https://github.com/Uberi/speech_recognition.git
+    cd speech_recognition
+
+
+2. Create and Activate Virtual Environment (Recommended)
+-------------------------------------------------------
+
+Creating a virtual environment helps isolate project dependencies::
+
+    python -m venv venv
+
+Activate the environment:
+
+- On Windows::
+
+    venv\Scripts\activate
+
+- On macOS/Linux::
+
+    source venv/bin/activate
+
+
+3. Install Dependencies
+----------------------
+
+Install all required packages using pip::
+
+    pip install -r requirements.txt
+
+If you face issues with audio dependencies (like PyAudio), refer to platform-specific installation steps.
+
+
+4. Verify Installation
+---------------------
+
+Open Python and try importing the library::
+
+    python
+
+Then run::
+
+    import speech_recognition as sr
+    print(sr.__version__)
+
+If no error appears, the installation is successful.
+
+
+5. Run Tests
+------------
+
+Run the test suite to ensure everything is working properly::
+
+    pytest
+
+If tests fail before making changes, check existing issues in the repository.
+
+
+6. Basic Usage Example
+---------------------
+
+Run this simple script to test speech recognition::
+
+    import speech_recognition as sr
+
+    recognizer = sr.Recognizer()
+
+    with sr.Microphone() as source:
+        print("Say something...")
+        audio = recognizer.listen(source)
+
+    try:
+        text = recognizer.recognize_google(audio)
+        print("You said:", text)
+    except Exception as e:
+        print("Error:", e)
+
+
+7. Common Issues
+---------------
+
+- **Microphone not detected**
+  
+  Ensure your system microphone is properly connected and permissions are granted.
+
+- **PyAudio installation error**
+  
+  PyAudio may require additional setup depending on your OS.
+
+- **Permission issues**
+  
+  Try running your terminal as administrator or with proper permissions.
+
+
+This guide ensures that new users can successfully set up, run, and test the project before contributing.
